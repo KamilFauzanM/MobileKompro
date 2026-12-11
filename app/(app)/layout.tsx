@@ -14,7 +14,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50/50">
-      <Topbar nama={s.nama} peran={s.peran} apotek={apotek} />
+      <Topbar nama={s.nama} peran={s.peran} apotek={apotek} peringatan={r.perhatian} />
       <main className="flex-1 p-4 pb-24">{children}</main>
       <MobileNav menu={menu} peran={s.peran} apotek={apotek.namaApotek} cabang={apotek.cabang} />
     </div>

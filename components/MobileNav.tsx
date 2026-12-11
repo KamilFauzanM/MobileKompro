@@ -43,7 +43,7 @@ export default function MobileNav({
   const path = usePathname();
   const [bukaDrawer, setBukaDrawer] = useState(false);
 
-  const menuUtama = menu.slice(0, 4);
+  const menuUtama = menu.filter((m) => m.href !== "/peringatan").slice(0, 4);
 
   return (
     <>

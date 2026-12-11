@@ -8,10 +8,12 @@ export default function Topbar({
   nama,
   peran,
   apotek,
+  peringatan = 0,
 }: {
   nama: string;
   peran: string;
   apotek: PengaturanApotek;
+  peringatan?: number;
 }) {
   const inisial = nama
     .split(" ")
@@ -34,10 +36,15 @@ export default function Topbar({
       <div className="flex items-center gap-2 shrink-0">
         <Link
           href="/peringatan"
-          className="p-2 rounded-kontrol text-slate-500 hover:bg-slate-100"
+          className="relative p-2 rounded-kontrol text-slate-500 hover:bg-slate-100"
           aria-label="Peringatan"
         >
           <Bell size={18} />
+          {peringatan > 0 && (
+            <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-error text-white text-[10px] font-bold grid place-items-center">
+              {peringatan}
+            </span>
+          )}
         </Link>
 
         <div
